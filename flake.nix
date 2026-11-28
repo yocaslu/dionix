@@ -100,6 +100,19 @@
             touch $out
           '';
           # Testes do widget do forge na Waybar
+          # Testes do ping do pi e dos botões de música da Waybar
+          bar-scripts =
+            pkgs.runCommand "bar-scripts-test"
+              {
+                nativeBuildInputs = with pkgs; [
+                  jq
+                  bash
+                ];
+              }
+              ''
+                bash ${./home/desktop/files/waybar/scripts/bar-scripts-test.sh} ${./home/desktop/files/waybar/scripts/pi-ping.sh} ${./home/desktop/files/waybar/scripts/music.sh}
+                touch $out
+              '';
           forge-widget =
             pkgs.runCommand "forge-widget-test"
               {

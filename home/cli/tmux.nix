@@ -86,9 +86,9 @@ in
       {
         plugin = ping;
         extraConfig = ''
-          # Ping do DietPi na barra de status
-          set -g status-right '| DietPi:#{ping} #[fg=white] | #{prefix_highlight}'
-          set -g @ping_host '10.42.1.10'
+          # Ping do pi na barra de status
+          set -g status-right '| pi:#{ping} #[fg=white] | #{prefix_highlight}'
+          set -g @ping_host '10.42.1.2'
           set -g @ping_colorize true
         '';
       }

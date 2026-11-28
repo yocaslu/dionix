@@ -1,4 +1,4 @@
-# Waybar: barra inferior no visual TUI, com gaveta "sys «", atualizações e clima
+# Waybar: barra inferior no visual TUI, com gavetas (mus, net, vol, hw), atualizações e clima
 {
   config,
   lib,
@@ -40,6 +40,25 @@ let
     ]
   );
 
+  piPingScript = script "pi-ping" (
+    with pkgs;
+    [
+      iputils
+      gnused
+    ]
+  );
+  musicScript = script "music" (
+    with pkgs;
+    [
+      playerctl
+      gnused
+    ]
+  );
+  # Um módulo da gaveta "mus" por botão
+  musica = botao: {
+    exec = "${lib.getExe musicScript} ${botao}";
+  };
+
   base = import ./settings/waybar.nix config.dionix.colors;
 in
 {
@@ -53,6 +72,11 @@ in
         exec = lib.getExe forgeUpdateScript;
         on-click = "alacritty -e ${lib.getExe forgeUpdateScript} --aplicar";
       };
+      "custom/pi".exec = lib.getExe piPingScript;
+      "custom/mus" = musica "mus";
+      "custom/mus-prev" = musica "prev";
+      "custom/mus-play" = musica "play";
+      "custom/mus-next" = musica "next";
       # Clima via wttr.in (local pelo IP, ou ~/.config/waybar/weather-location)
       "custom/weather" = {
         exec = lib.getExe weatherScript;
@@ -63,6 +87,7 @@ in
 
   home.packages = with pkgs; [
     pavucontrol
+    playerctl # botões da gaveta "mus"
     networkmanagerapplet # nm-connection-editor (botão direito em "net")
   ];
 }
