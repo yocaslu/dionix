@@ -213,7 +213,7 @@ in
         {
           key = "l";
           desc = "bloquear";
-          cmd = "swaylock -f";
+          cmd = "lock";
         }
         {
           key = "e";

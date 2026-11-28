@@ -36,7 +36,12 @@
   # Sessões gráficas -------------------------------------------------------
 
   # SwayFX (Sway com blur, sombras e escurecimento). O Home Manager gera a
-  # config; aqui ficam a sessão, o PAM do swaylock, o polkit e os portais.
+  # config; aqui ficam a sessão, o PAM do hyprlock, o polkit e os portais.
+  # PAM do hyprlock (a tela de bloqueio, configurada no Home Manager). O
+  # programs.hyprlock do NixOS não é usado: ele ligaria o hypridle, e o tempo
+  # ocioso já é do swayidle.
+  security.pam.services.hyprlock = { };
+
   programs.sway = {
     enable = true;
     package = pkgs.swayfx;
