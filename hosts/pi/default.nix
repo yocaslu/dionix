@@ -24,7 +24,7 @@ in
     ../../modules/nixos/ldap.nix
     ../../modules/nixos/homelab.nix
     ../../modules/nixos/status.nix
-    ../../modules/nixos/homepage.nix
+    ../../modules/nixos/glance.nix
     ../../modules/nixos/host-wake.nix
     ../../modules/nixos/update-watch.nix
     ../../modules/nixos/node-exporter.nix
@@ -81,7 +81,7 @@ in
     acme.enable = true; # token em /var/lib/secrets/acme.env (CF_DNS_API_TOKEN=...)
 
     # ldap.<domínio> vem do ldap.nix, status.<domínio> do status.nix e
-    # home.<domínio> do homepage.nix
+    # home.<domínio> do glance.nix
     hosts = {
       dns = "http://127.0.0.1:5380"; # painel do Technitium
 
