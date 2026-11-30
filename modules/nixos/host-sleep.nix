@@ -10,7 +10,7 @@
 #   - nenhum acesso real pelo proxy do Pi há `idleMinutes` (data vinda do Pi)
 #   - nenhuma conexão de fora aberta nos serviços: vídeo no Jellyfin, apps com
 #     websocket (Nextcloud, Talk), SSH, FTP do Switch. Portas em `ignoredPorts`
-#     não contam (o Prometheus é consultado pela página inicial do Pi)
+#     não contam (no server, o Prometheus, consultado pelo Grafana)
 #   - nenhuma unidade de `blockers` rodando, nenhum build do nix-daemon em
 #     andamento, nenhum scrub ou resilver do ZFS (se o host usa ZFS) e
 #     nenhuma trava de suspensão ou desligamento (systemd-inhibit)

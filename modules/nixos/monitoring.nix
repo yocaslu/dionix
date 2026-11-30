@@ -2,7 +2,7 @@
 # desgastaria o cartão SD do Pi); a página de status (Gatus) fica no Pi.
 #
 #   grafana.<domínio>  :3000   painéis; o Prometheus já vem como fonte de dados
-#   Prometheus         :9090   aberto na rede de casa (Grafana e a página inicial do Pi)
+#   Prometheus         :9090   aberto na rede de casa (Grafana)
 #
 # O painel Node Exporter Full (grafana.com, ID 1860) já vem provisionado.
 {

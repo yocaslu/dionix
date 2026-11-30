@@ -4,7 +4,7 @@ Três hosts NixOS, na mesma rede de casa (`10.42.1.0/24`), sem hypervisor e sem 
 
 | Host | Máquina | O que roda |
 |---|---|---|
-| `pi` | Raspberry Pi 4, `10.42.1.2` | proxy reverso (HTTPS de tudo), DNS (Technitium), LDAP (lldap), página de status (Gatus), página inicial (Homepage), roteador Tailscale da rede de casa e exit node |
+| `pi` | Raspberry Pi 4, `10.42.1.2` | proxy reverso (HTTPS de tudo), DNS (Technitium), LDAP (lldap), página de status (Gatus), página inicial (Glance), roteador Tailscale da rede de casa e exit node |
 | `server` | i7-4790, 32 GB, iGPU HD 4600, `10.42.1.22` | Nextcloud + Collabora + Whiteboard + Talk (sinalização e Janus), Jellyfin, Seerr, suite Arr, qBittorrent, FTP dos jogos do Switch, Prometheus + Grafana |
 | `forge` | i5-3470, 12 GB, SSD de 240 GB, `10.42.1.3` (antigo desktop) | sempre ligado, sem interface gráfica: builds (emulação ARM inclusive) e node exporter; Git, segredos, CI, cache, deploy e desenvolvimento nos próximos sub-projetos |
 
@@ -22,7 +22,7 @@ tailnet ──▶ Pi (rota da 10.42.1.0/24) ──▶ server
 
 | Serviço | Endereço |
 |---|---|
-| Página inicial (links, status e uso do server e do Pi) | `home.vault76.com.br` (Pi) |
+| Página inicial (status e links dos serviços, acordar as máquinas; também a página inicial do Firefox) | `home.vault76.com.br` (Pi) |
 | Nextcloud | `nextcloud.vault76.com.br` |
 | Collabora / Whiteboard / Talk | `collabora.` / `whiteboard.` / `talk.` (usados pelo Nextcloud) |
 | Jellyfin | `jellyfin.vault76.com.br` |
@@ -42,9 +42,9 @@ O Pi anuncia a `10.42.1.0/24` (`dionix.tailscaleRouter.routes` em `hosts/pi/defa
 
 O server suspende (S3) depois de 45 minutos sem uso; o forge desliga (S5, a placa-mãe dele não tem S3) depois de 20 minutos. Os dois acordam sozinhos no próximo acesso, por Wake-on-LAN:
 
-- **Acordar** (`modules/nixos/host-wake.nix`, no Pi): se o host não responde, o Nginx manda o pedido para o `host-wake`, que envia o Wake-on-LAN e mostra "Aguarde: o servidor está ligando". A página recarrega até o serviço voltar (poucos segundos no server, uns 40 a 60 s no forge, que faz um boot completo). Apps (Nextcloud, DAVx5, Jellyfin) recebem 503 com `Retry-After` e também acordam a máquina. O SSH e o FTP do Switch não passam pelo Pi: use o cartão *Acordar o server* da página inicial (`https://home.vault76.com.br/acordar`); o forge acorda em `https://home.vault76.com.br/acordar/forge`.
+- **Acordar** (`modules/nixos/host-wake.nix`, no Pi): se o host não responde, o Nginx manda o pedido para o `host-wake`, que envia o Wake-on-LAN e mostra "Aguarde: o servidor está ligando". A página recarrega até o serviço voltar (poucos segundos no server, uns 40 a 60 s no forge, que faz um boot completo). Apps (Nextcloud, DAVx5, Jellyfin) recebem 503 com `Retry-After` e também acordam a máquina. O SSH e o FTP do Switch não passam pelo Pi: use *acordar server* em *Máquinas*, na página inicial (`https://home.vault76.com.br/acordar`); o forge acorda em *acordar forge* (`https://home.vault76.com.br/acordar/forge`).
 - **Dormir** (`modules/nixos/host-sleep.nix`, no server e no forge): a cada 5 minutos, o `host-sleep` suspende (server) ou desliga (forge) se não houve acesso real pelo proxy (o Gatus e a página inicial não contam), não há conexões abertas nos serviços (vídeo, apps com websocket, SSH, FTP), nada de backup, dump, scrub, build ou deploy rodando, e o Wake-on-LAN está armado. No server, o dump do banco (02:30), o backup (03:00) e o scrub mensal acordam a máquina no horário.
-- **Enquanto dormem**: o Gatus mostra os serviços do server como no ar (o Pi responde "dormindo"), mas as checagens TCP de SSH e FTP ficam vermelhas. As estatísticas do server somem da página inicial, o Prometheus não coleta (gráficos com buracos), o qBittorrent para de semear e a suíte Arr só busca lançamentos com a máquina ligada.
+- **Enquanto dormem**: o Gatus mostra os serviços do server como no ar (o Pi responde "dormindo"), mas as checagens TCP de SSH e FTP ficam vermelhas. O Prometheus não coleta (gráficos com buracos), o qBittorrent para de semear e a suíte Arr só busca lançamentos com a máquina ligada.
 
 ```sh
 journalctl -u host-sleep -n 20      # no server ou no forge: por que dormiu ou não

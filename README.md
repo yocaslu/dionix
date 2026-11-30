@@ -50,6 +50,7 @@ modules/nixos/
   monitoring.nix           Prometheus + Grafana
   node-exporter.nix        métricas dos hosts para o Prometheus
   status.nix               página de status (Gatus), no Pi
+  glance.nix               página inicial (Glance): status e links dos serviços, no Pi
 home/
   cli/                     zsh, Bash, git, tmux, Neovim, Helix, Vim, yazi, btop…
   desktop/                 Sway, Waybar, menus, notificações, tema e apps
