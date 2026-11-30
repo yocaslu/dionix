@@ -5,8 +5,8 @@
     enable = true;
     settings = {
       # Preencha com o seu nome e e-mail (antes ficavam no ~/.gitconfig):
-      user.name = "Lucas Santos";
-      user.email = "lsantos2003silva@gmail.com";
+      # user.name = "";
+      # user.email = "";
       merge.conflictstyle = "zdiff3";
       diff.colorMoved = "default";
       init.defaultBranch = "main";
