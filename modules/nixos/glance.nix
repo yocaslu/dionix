@@ -24,27 +24,28 @@ let
     "Outros"
   ];
 
-  # Nome no proxy → grupo, título e ícone (dashboard-icons, sem a extensão)
+  # Nome no proxy → grupo, título e ícone (prefixos do Glance: "di:" para o
+  # dashboard-icons, "sh:" para o selfh.st; sem o .png só quando há SVG)
   item = grupo: titulo: icone: { inherit grupo titulo icone; };
   catalogo = {
-    nextcloud = item "Nuvem" "Nextcloud" "nextcloud";
-    collabora = item "Nuvem" "Collabora" "collabora-online";
-    talk = item "Nuvem" "Talk" "nextcloud-talk";
-    whiteboard = item "Nuvem" "Whiteboard" "excalidraw";
-    jellyfin = item "Mídia" "Jellyfin" "jellyfin";
-    pedidos = item "Mídia" "Pedidos" "jellyseerr";
-    sonarr = item "Downloads" "Sonarr" "sonarr";
-    radarr = item "Downloads" "Radarr" "radarr";
-    lidarr = item "Downloads" "Lidarr" "lidarr";
-    readarr = item "Downloads" "Readarr" "readarr";
-    bazarr = item "Downloads" "Bazarr" "bazarr";
-    prowlarr = item "Downloads" "Prowlarr" "prowlarr";
-    qbittorrent = item "Downloads" "qBittorrent" "qbittorrent";
-    grafana = item "Infraestrutura" "Grafana" "grafana";
-    status = item "Infraestrutura" "Status" "gatus";
-    dns = item "Infraestrutura" "DNS" "technitium";
-    ldap = item "Infraestrutura" "LDAP" "lldap";
-    cache = item "Infraestrutura" "Cache do forge" "nixos";
+    nextcloud = item "Nuvem" "Nextcloud" "di:nextcloud";
+    collabora = item "Nuvem" "Collabora" "di:collabora-online";
+    talk = item "Nuvem" "Talk" "di:nextcloud-talk.png";
+    whiteboard = item "Nuvem" "Whiteboard" "sh:excalidraw";
+    jellyfin = item "Mídia" "Jellyfin" "di:jellyfin";
+    pedidos = item "Mídia" "Pedidos" "di:jellyseerr";
+    sonarr = item "Downloads" "Sonarr" "di:sonarr";
+    radarr = item "Downloads" "Radarr" "di:radarr";
+    lidarr = item "Downloads" "Lidarr" "di:lidarr";
+    readarr = item "Downloads" "Readarr" "di:readarr";
+    bazarr = item "Downloads" "Bazarr" "di:bazarr";
+    prowlarr = item "Downloads" "Prowlarr" "di:prowlarr";
+    qbittorrent = item "Downloads" "qBittorrent" "di:qbittorrent";
+    grafana = item "Infraestrutura" "Grafana" "di:grafana";
+    status = item "Infraestrutura" "Status" "sh:gatus";
+    dns = item "Infraestrutura" "DNS" "di:technitium";
+    ldap = item "Infraestrutura" "LDAP" "di:lldap";
+    cache = item "Infraestrutura" "Cache do forge" "di:nixos";
   };
 
   # Serviços do proxy, menos a própria página
@@ -59,9 +60,14 @@ let
       valor = {
         title = c.titulo;
         url = url name;
+        # Com o host dormindo, o Pi leva alguns segundos para responder
+        # "dormindo" (o padrão do Glance, 3 s, daria "Timed Out")
+        timeout = "10s";
       }
-      // lib.optionalAttrs (c.icone != "") { icon = "di:${c.icone}"; }
-      # Com o forge desligado o cache responde 404 de propósito (host-wake.nix)
+      // lib.optionalAttrs (c.icone != "") { icon = c.icone; }
+      # O sinalizador do Talk responde 404 na raiz
+      // lib.optionalAttrs (name == "talk") { check-url = "${url name}/api/v1/welcome"; }
+      # Com o forge desligado o cache responde 404 de propósito (hosts/pi)
       // lib.optionalAttrs (name == "cache") { alt-status-codes = [ 404 ]; };
     };
   sites = map site (lib.attrNames servicos);
@@ -86,7 +92,7 @@ let
       font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace !important;
     }
     .widget-content, .search {
-      border: 1px solid #45475a; /* base02 */
+      border: 1px solid #45475a !important; /* base02 */
       box-shadow: none !important;
     }
   '';
