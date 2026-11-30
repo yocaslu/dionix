@@ -5,6 +5,7 @@
 {
   config,
   lib,
+  osConfig,
   pkgs,
   ...
 }:
@@ -35,7 +36,16 @@ let
   };
 in
 {
-  programs.firefox.enable = true;
+  programs.firefox = {
+    enable = true;
+    # Página inicial do homelab (Glance, no Pi) ao abrir e no botão de início;
+    # por política, sem mexer no perfil. A nova aba continua a padrão.
+    policies.Homepage = {
+      URL = "https://home.${osConfig.dionix.homelab.domain}";
+      StartPage = "homepage";
+      Locked = false;
+    };
+  };
 
   programs.alacritty = {
     enable = true;
