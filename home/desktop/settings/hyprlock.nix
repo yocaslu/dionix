@@ -22,6 +22,9 @@ let
 in
 {
   fundo.general = {
+    # Mantém os espaços das linhas de largura fixa (senão o hyprlock os corta
+    # e as linhas curtas ficam centradas em vez de alinhadas à esquerda)
+    text_trim = false;
     hide_cursor = true;
     ignore_empty_input = true;
   };
