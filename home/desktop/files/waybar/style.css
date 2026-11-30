@@ -30,7 +30,6 @@ window#waybar {
 #workspaces,
 #mode,
 #scratchpad,
-#mpd,
 #idle_inhibitor,
 #pulseaudio,
 #bluetooth,
@@ -41,8 +40,15 @@ window#waybar {
 #language,
 #battery,
 #custom-notification,
-#custom-sys,
 #custom-updates,
+#cpu,
+#memory,
+#disk,
+#custom-pi,
+#custom-mus,
+#custom-mus-prev,
+#custom-mus-play,
+#custom-mus-next,
 #custom-weather,
 #clock,
 #tray,
@@ -93,13 +99,17 @@ window#waybar {
     font-weight: bold;
 }
 
-#window {
-    color: @base04@;
-}
-
 /* Cor de cada módulo (o rótulo herda esta cor, esmaecida) */
 #scratchpad            { color: @base07@; }
-#mpd                   { color: @base0B@; }
+#custom-mus,
+#custom-mus-prev,
+#custom-mus-play,
+#custom-mus-next       { color: @base0B@; }
+#cpu                   { color: @base0E@; }
+#memory                { color: @base0D@; }
+#disk                  { color: @base0A@; }
+#custom-pi             { color: @base0C@; }
+#custom-pi.down        { color: @base08@; }
 #idle_inhibitor        { color: @base03@; }
 #pulseaudio            { color: @base0D@; }
 #bluetooth             { color: @base0C@; }
@@ -111,15 +121,21 @@ window#waybar {
 #battery               { color: @base0B@; }
 #custom-notification   { color: @base03@; }
 #custom-power          { color: @base08@; }
-#custom-sys            { color: @base04@; }
 #custom-updates        { color: @base09@; }
 #custom-updates.building { color: @base04@; }
 #custom-updates.failed { color: @base08@; }
 #custom-weather        { color: @base0C@; }
 
-/* Gaveta "sys": os módulos escondidos ganham um espaço entre si */
-#sys .drawer-child {
+/* Gavetas: os módulos escondidos ganham um espaço entre si */
+#mus .drawer-child,
+#net .drawer-child,
+#vol .drawer-child,
+#hw .drawer-child {
     margin-right: 4px;
+}
+
+#cpu:hover {
+    background-color: @base01@;
 }
 
 #custom-power:hover {

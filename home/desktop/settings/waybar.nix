@@ -8,19 +8,19 @@ colors: {
     "sway/mode"
     "sway/scratchpad"
   ];
-  modules-center = [ "sway/window" ];
+  # Sem o título da janela no centro
+  modules-center = [ ];
+  # Gavetas (mus, net, vol, hw): só o primeiro módulo fica visível; os outros
+  # aparecem ao passar o mouse
   modules-right = [
-    "mpd"
-    "idle_inhibitor"
-    "pulseaudio"
-    "network"
-    "group/sys"
-    "backlight"
-    "sway/language"
+    "group/mus"
+    "group/net"
+    "group/vol"
+    "group/hw"
     "battery"
-    "battery#bat2"
     "custom/updates"
     "custom/weather"
+    "sway/language"
     "custom/notification"
     "clock"
     "tray"
@@ -40,21 +40,6 @@ colors: {
     show-empty = false;
     tooltip = true;
     tooltip-format = "{app}: {title}";
-  };
-  "sway/window" = {
-    format = "{title}";
-    max-length = 80;
-  };
-  mpd = {
-    format = "<span alpha='55%'>mpd</span> {stateIcon} {artist} - {title}";
-    format-disconnected = "<span alpha='55%'>mpd</span> off";
-    format-stopped = "<span alpha='55%'>mpd</span> ■";
-    max-length = 50;
-    state-icons = {
-      paused = "‖";
-      playing = "▶";
-    };
-    tooltip-format = "{elapsedTime:%M:%S}/{totalTime:%M:%S} ({songPosition}|{queueLength})";
   };
   idle_inhibitor = {
     format = "<span alpha='55%'>idle</span> {icon}";
@@ -126,9 +111,6 @@ colors: {
       "█"
     ];
   };
-  "battery#bat2" = {
-    bat = "BAT2";
-  };
   power-profiles-daemon = {
     format = "<span alpha='55%'>pwr</span> {icon}";
     tooltip-format = "Power profile: {profile}\nDriver: {driver}";
@@ -141,12 +123,12 @@ colors: {
     };
   };
   network = {
-    format-wifi = "<span alpha='55%'>net</span> {icon} {essid}";
-    format-ethernet = "<span alpha='55%'>eth</span> {ipaddr}";
+    format-wifi = "<span alpha='55%'>net</span> {icon} {essid} «";
+    format-ethernet = "<span alpha='55%'>eth</span> {ipaddr} «";
     tooltip-format = "{ifname} via {gwaddr}";
-    format-linked = "<span alpha='55%'>net</span> no ip";
-    format-disconnected = "<span alpha='55%'>net</span> down";
-    format-alt = "<span alpha='55%'>net</span> {icon} {signalStrength}%";
+    format-linked = "<span alpha='55%'>net</span> no ip «";
+    format-disconnected = "<span alpha='55%'>net</span> down «";
+    format-alt = "<span alpha='55%'>net</span> {icon} {signalStrength}% «";
     on-click-right = "nm-connection-editor";
     format-icons = [
       "▁"
@@ -167,10 +149,10 @@ colors: {
     on-click-right = "bluetoothctl power toggle";
   };
   pulseaudio = {
-    format = "<span alpha='55%'>vol</span> {icon} {volume}%{format_source}";
-    format-bluetooth = "<span alpha='55%'>vol</span> {icon} {volume}% bt{format_source}";
-    format-bluetooth-muted = "<span alpha='55%'>vol</span> mute bt{format_source}";
-    format-muted = "<span alpha='55%'>vol</span> mute{format_source}";
+    format = "<span alpha='55%'>vol</span> {icon} {volume}%{format_source} «";
+    format-bluetooth = "<span alpha='55%'>vol</span> {icon} {volume}% bt{format_source} «";
+    format-bluetooth-muted = "<span alpha='55%'>vol</span> mute bt{format_source} «";
+    format-muted = "<span alpha='55%'>vol</span> mute{format_source} «";
     format-source = "";
     format-source-muted = " <span alpha='55%'>mic</span> off";
     format-icons = {
@@ -207,7 +189,8 @@ colors: {
     on-click-right = "swaync-client -d -sw";
     escape = true;
   };
-  "group/sys" = {
+  # Gavetas: o primeiro módulo é o visível
+  "group/mus" = {
     orientation = "inherit";
     drawer = {
       transition-duration = 300;
@@ -215,15 +198,97 @@ colors: {
       transition-left-to-right = false;
     };
     modules = [
-      "custom/sys"
+      "custom/mus"
+      "custom/mus-prev"
+      "custom/mus-play"
+      "custom/mus-next"
+    ];
+  };
+  "group/net" = {
+    orientation = "inherit";
+    drawer = {
+      transition-duration = 300;
+      children-class = "drawer-child";
+      transition-left-to-right = false;
+    };
+    modules = [
+      "network"
+      "custom/pi"
       "bluetooth"
+    ];
+  };
+  "group/vol" = {
+    orientation = "inherit";
+    drawer = {
+      transition-duration = 300;
+      children-class = "drawer-child";
+      transition-left-to-right = false;
+    };
+    modules = [
+      "pulseaudio"
+      "backlight"
+      "idle_inhibitor"
+    ];
+  };
+  "group/hw" = {
+    orientation = "inherit";
+    drawer = {
+      transition-duration = 300;
+      children-class = "drawer-child";
+      transition-left-to-right = false;
+    };
+    modules = [
+      "cpu"
+      "memory"
+      "disk"
       "temperature"
       "power-profiles-daemon"
     ];
   };
-  "custom/sys" = {
-    format = "<span alpha='55%'>sys</span> «";
-    tooltip-format = "bluetooth, temperatura e perfil de energia";
+  # Hardware: carga da CPU visível; o clique abre o btop
+  cpu = {
+    format = "<span alpha='55%'>hw</span> {usage}% «";
+    interval = 5;
+    tooltip = false;
+    on-click = "alacritty -e btop";
+  };
+  memory = {
+    format = "<span alpha='55%'>ram</span> {percentage}%";
+    tooltip-format = "{used:0.1f} de {total:0.1f} GiB";
+    interval = 10;
+  };
+  disk = {
+    path = "/";
+    format = "<span alpha='55%'>disk</span> {free}";
+    tooltip-format = "{used} de {total} em {path}";
+    interval = 60;
+  };
+  # Ping do pi (10.42.1.2)
+  "custom/pi" = {
+    return-type = "json";
+    format = "<span alpha='55%'>pi</span> {}";
+    interval = 10;
+  };
+  # Música por MPRIS (spotify_player): líder e botões anterior/tocar/próxima
+  "custom/mus" = {
+    return-type = "json";
+    interval = 2;
+    on-click = "playerctl play-pause";
+  };
+  "custom/mus-prev" = {
+    return-type = "json";
+    interval = 2;
+    on-click = "playerctl previous";
+  };
+  "custom/mus-play" = {
+    return-type = "json";
+    interval = 2;
+    on-click = "playerctl play-pause";
+  };
+  "custom/mus-next" = {
+    return-type = "json";
+    interval = 2;
+    on-click = "playerctl next";
   };
   "custom/updates" = {
     exec = "~/.config/waybar/scripts/forge-update.sh";

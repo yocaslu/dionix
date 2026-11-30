@@ -2,7 +2,7 @@
 [
   {
     label = "lock";
-    action = "swaylock -f";
+    action = "lock";
     text = "[l] bloquear";
     keybind = "l";
   }

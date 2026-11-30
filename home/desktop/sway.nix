@@ -19,7 +19,31 @@ let
 
   term = "alacritty";
   menu = "fuzzel";
-  swaylock = "${config.programs.swaylock.package}/bin/swaylock";
+  # Bloqueio (hyprlock) em segundo plano: o swayidle roda com -w e esperaria o
+  # desbloqueio antes de suspender. Não abre uma segunda tela se já houver uma.
+  lockPkg = pkgs.writeShellApplication {
+    name = "lock";
+    runtimeInputs = [
+      pkgs.procps
+      config.programs.hyprlock.package
+    ];
+    text = ''
+      pgrep -x hyprlock >/dev/null || { hyprlock & }
+      sleep 0.5
+    '';
+  };
+  lock = lib.getExe lockPkg;
+  # Linhas da caixa da tela de bloqueio
+  lockInfo = lib.getExe (
+    pkgs.writeShellApplication {
+      name = "lock-info";
+      runtimeInputs = with pkgs; [
+        coreutils
+        playerctl
+      ];
+      text = builtins.readFile ./files/hyprlock/info.sh;
+    }
+  );
   noHash = lib.removePrefix "#";
   slurp = "slurp -d -b ${noHash c.base00}66 -c ${noHash c.base0E}ff -s 00000000 -w 1";
 
@@ -43,6 +67,10 @@ let
       awww clear ${noHash c.base00}
     fi
   '';
+  hyprlock = import ./settings/hyprlock.nix {
+    colors = c;
+    info = lockInfo;
+  };
 in
 {
   # Os serviços gráficos só sobem na sessão do Sway (não na do XFCE)
@@ -144,7 +172,7 @@ in
         "${mod}+Shift+q" = "kill";
         "${mod}+d" = "exec ${menu}";
         "${mod}+Shift+c" = "reload";
-        "${mod}+Escape" = "exec ${swaylock} -f";
+        "${mod}+Escape" = "exec ${lock}";
 
         # Menu de atalhos (wlr-which-key): screenshot, clipboard, áudio, rede, energia…
         "${mod}+x" = "exec wlr-which-key";
@@ -283,7 +311,7 @@ in
     timeouts = [
       {
         timeout = 300;
-        command = "${swaylock} -f";
+        command = lock;
       }
       {
         timeout = 600;
@@ -292,17 +320,21 @@ in
       }
     ];
     events = {
-      before-sleep = "${swaylock} -f";
-      lock = "${swaylock} -f";
+      before-sleep = lock;
+      lock = lock;
     };
   };
 
-  # Bloqueio de tela com fundo desfocado e relógio (swaylock-effects)
-  programs.swaylock = {
+  # Tela de bloqueio TUI (hyprlock); o PAM fica em workstation.nix
+  programs.hyprlock = {
     enable = true;
-    package = pkgs.swaylock-effects;
-    settings = import ./settings/swaylock.nix c;
+    # O hyprlock desenha na ordem do arquivo: o fundo e as caixas (settings)
+    # vêm antes dos textos e do campo de senha (extraConfig, no fim)
+    settings = hyprlock.fundo;
+    extraConfig = lib.hm.generators.toHyprconf { attrs = hyprlock.frente; };
   };
+  # `lock` também no PATH (wlogout e o menu Super+x chamam pelo nome)
+  home.packages = [ lockPkg ];
 
   # Perfis de monitor: externo à esquerda + notebook, só o notebook, só o externo
   services.kanshi = {
