@@ -118,8 +118,8 @@ in
         }
         {
           key = "p";
-          desc = "mixer (pavucontrol)";
-          cmd = "pavucontrol";
+          desc = "mixer (wiremix)";
+          cmd = "alacritty --class tui-float -e wiremix";
         }
       ];
     }
@@ -130,7 +130,7 @@ in
         {
           key = "w";
           desc = "wi-fi (nmtui)";
-          cmd = "alacritty -e nmtui";
+          cmd = "alacritty --class tui-float -e nmtui";
         }
         {
           key = "e";
@@ -139,8 +139,8 @@ in
         }
         {
           key = "b";
-          desc = "bluetooth (blueman)";
-          cmd = "blueman-manager";
+          desc = "bluetooth (bluetui)";
+          cmd = "alacritty --class tui-float -e bluetui";
         }
       ];
     }

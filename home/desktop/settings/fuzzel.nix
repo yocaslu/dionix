@@ -11,7 +11,9 @@ in
     prompt = "\"run ❯ \"";
     placeholder = "\"buscar…\"";
     match-counter = "yes";
-    icons-enabled = "no";
+    # Papirus-Dark com pastas Catppuccin, o mesmo tema de ícones do GTK (theme.nix)
+    icons-enabled = "yes";
+    icon-theme = "Papirus-Dark";
     layer = "overlay";
     width = "50";
     lines = "12";
