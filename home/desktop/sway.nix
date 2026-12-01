@@ -293,6 +293,8 @@ in
       titlebar_padding 8 2
       titlebar_border_thickness 1
       for_window [all] title_format " %title "
+      # Gerenciadores em TUI (áudio, rede, Bluetooth) abertos pela Waybar
+      for_window [app_id="^tui-float$"] floating enable, resize set width 60 ppt height 60 ppt, move position center
       client.focused_tab_title ${c.base02} ${c.base01} ${c.base05}
 
       ${config.dionix.render (builtins.readFile ./files/sway/fx.conf)}
@@ -399,5 +401,4 @@ in
     };
   };
   services.polkit-gnome.enable = true;
-  services.network-manager-applet.enable = true;
 }

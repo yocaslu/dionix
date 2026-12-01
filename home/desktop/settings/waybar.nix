@@ -126,10 +126,11 @@ colors: {
     format-wifi = "<span alpha='55%'>net</span> {icon} {essid} «";
     format-ethernet = "<span alpha='55%'>eth</span> {ipaddr} «";
     tooltip-format = "{ifname} via {gwaddr}";
+    tooltip-format-wifi = "{essid} {signalStrength}%\n{ifname} via {gwaddr}";
     format-linked = "<span alpha='55%'>net</span> no ip «";
     format-disconnected = "<span alpha='55%'>net</span> down «";
-    format-alt = "<span alpha='55%'>net</span> {icon} {signalStrength}% «";
-    on-click-right = "nm-connection-editor";
+    # Gerenciadores em TUI numa janela flutuante (regra tui-float no sway.nix)
+    on-click = "alacritty --class tui-float -e nmtui";
     format-icons = [
       "▁"
       "▂"
@@ -145,7 +146,7 @@ colors: {
     format = "<span alpha='55%'>bt</span> {status}";
     format-connected = "<span alpha='55%'>bt</span> {device_alias}";
     format-connected-battery = "<span alpha='55%'>bt</span> {device_alias} {device_battery_percentage}%";
-    on-click = "blueman-manager";
+    on-click = "alacritty --class tui-float -e bluetui";
     on-click-right = "bluetoothctl power toggle";
   };
   pulseaudio = {
@@ -167,7 +168,7 @@ colors: {
         "█"
       ];
     };
-    on-click = "pavucontrol";
+    on-click = "alacritty --class tui-float -e wiremix";
   };
   "custom/notification" = {
     format = "<span alpha='55%'>ntf</span> {icon}";

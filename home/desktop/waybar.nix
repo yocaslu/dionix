@@ -86,8 +86,12 @@ in
   };
 
   home.packages = with pkgs; [
-    pavucontrol
+    # Gerenciadores em TUI abertos pela barra (janela flutuante tui-float)
+    wiremix # áudio ("vol")
+    bluetui # Bluetooth ("bt")
     playerctl # botões da gaveta "mus"
-    networkmanagerapplet # nm-connection-editor (botão direito em "net")
+    # Reservas em GTK, sem atalho na barra (VPN, IP fixo, roteamento do áudio)
+    pavucontrol
+    networkmanagerapplet # nm-connection-editor
   ];
 }

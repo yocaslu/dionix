@@ -1,12 +1,11 @@
 # Só no notebook: Wi-Fi (via NetworkManager do workstation.nix), Bluetooth,
 # touchpad, tampa e brilho.
-{ username, ... }:
+{ ... }:
 {
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
   };
-  services.blueman.enable = true;
 
   # Touchpad do ideapad 3 (antes comentado na config do Sway)
   services.libinput = {
@@ -26,7 +25,4 @@
     HandleLidSwitchDocked = "ignore";
     HandleLidSwitchExternalPower = "suspend";
   };
-
-  # Ícone de Bluetooth na bandeja da Waybar
-  home-manager.users.${username}.services.blueman-applet.enable = true;
 }
