@@ -125,6 +125,15 @@ in
         (( $+widgets[fzf-tab-complete] )) && bindkey '^I' fzf-tab-complete
       '')
 
+      # Ctrl+Setas (e Alt+Setas) pulam palavras; o keymap emacs não liga essas
+      # sequências e o zsh imprimia o resto delas (";5D")
+      (lib.mkOrder 930 ''
+        bindkey '^[[1;5D' backward-word
+        bindkey '^[[1;5C' forward-word
+        bindkey '^[[1;3D' backward-word
+        bindkey '^[[1;3C' forward-word
+      '')
+
       # Nossos módulos: aliases, funções, fzf, lixeira e o `cmds` (Ctrl+Espaço)
       (lib.mkOrder 1050 ''
         ZSH_CONFIG_DIR="${zshDir}"
