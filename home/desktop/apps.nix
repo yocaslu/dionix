@@ -92,6 +92,9 @@ in
     # Cliente Bitwarden de terminal, sem Electron e com senha pedida no terminal
     rbw
     pinentry-curses
+    # Clientes gráficos do Bitwarden e do Spotify (ao lado do rbw e do spotify-player)
+    bitwarden-desktop
+    spotify
     sshKeyRestore
     # Grava imagens em cartões SD (Raspberry Pi OS, ou a imagem do pi deste flake)
     rpi-imager
