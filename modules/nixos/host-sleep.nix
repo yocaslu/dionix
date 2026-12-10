@@ -57,6 +57,12 @@ let
       fi
 
       iface=$(ip -o route show default | awk '{ print $5; exit }')
+      # Sem rota padrão: a placa de rede sumiu (no server, a I217 às vezes não
+      # inicializa no boot). Dormir assim seria não voltar mais
+      if [ -z "$iface" ]; then
+        echo "sem rede (nenhuma rota padrão): não ${if suspende then "suspende" else "desliga"}"
+        exit 0
+      fi
       if ! ethtool "$iface" | grep -Eq '^\s+Wake-on: \S*g'; then
         echo "Wake-on-LAN desarmado em $iface: não ${if suspende then "suspende" else "desliga"}"
         exit 0

@@ -49,6 +49,11 @@
     ];
   };
 
+  # Placa de rede onboard (Intel I217-LM, e1000e): às vezes não inicializa no
+  # boot ("probe ... failed with error -3") e o server fica sem rede. A BIOS
+  # (FBKTB0A) não tem a opção de ASPM, então ele é desligado pelo kernel
+  boot.kernelParams = [ "pcie_aspm=off" ];
+
   # O DNS é o Technitium do Pi (resolve *.vault76.com.br para o proxy:
   # o Nextcloud e o Collabora conversam entre si por esses nomes)
   systemd.network.networks."10-ethernet" = {
