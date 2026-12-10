@@ -29,7 +29,9 @@ case "$*" in "diff --quiet"*) [ -n "${LOCK_IGUAL:-}" ] || exit 1 ;; esac'
   fake_command nixos-rebuild 'echo "nixos-rebuild $*" >> "$CALLS"'
   fake_command nix 'echo "nix $*" >> "$CALLS"
 case "$*" in
-  "flake update"*) [ -z "${TERMINA:-}" ] || kill -TERM "$PPID"; exit 0 ;;
+  "flake update"*)
+    case "${NIX_CONFIG:-}" in *"access-tokens = github.com=token-secreto"*) echo "nix-com-token" >> "$CALLS.env" ;; esac
+    [ -z "${TERMINA:-}" ] || kill -TERM "$PPID"; exit 0 ;;
   "flake "*) exit 0 ;;
 esac
 out= ; attr=
@@ -100,6 +102,7 @@ check "pronto leva a revisão, o PR e o resumo" 'called "\"rev\":\"B\"" && calle
 check "o resumo do nvd compara a main com o novo" 'called "nvd diff /nix/store/fake-notebook /nix/store/fake-notebook"'
 check "commit pelo forge" 'called "user.name=forge" && called "forge@vault76.com.br"'
 check "raízes de GC trocadas" '[ -L "$root/gc/pi" ] && [ ! -e "$root/gc/novo-pi" ]'
+check "flake update usa o token do GitHub" '[ -s "$root/calls.env" ]'
 check "token fora das chamadas" '! grep -rq token-secreto "$root/calls" "$root/output"'
 
 # Sem pendência: nada a compilar
