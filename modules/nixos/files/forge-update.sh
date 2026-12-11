@@ -35,6 +35,10 @@ carregar_token() {
   GIT_CONFIG_KEY_0=http.https://github.com/.extraHeader
   GIT_CONFIG_VALUE_0="Authorization: Basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
   export GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+  # O nix também: sem token, o `nix flake update` consulta a API do GitHub
+  # anônimo (60 pedidos por hora por IP) e falha com HTTP 403
+  NIX_CONFIG="access-tokens = github.com=$GH_TOKEN${NIX_CONFIG:+$'\n'$NIX_CONFIG}"
+  export NIX_CONFIG
 }
 
 pi_enviar() { # caminho, corpo, [tipo]
