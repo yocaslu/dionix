@@ -1,7 +1,8 @@
 # Terminal (Alacritty), PDF (zathura), imagens (imv), vídeo (mpv), capturas
 # (grim + slurp + swappy), navegador (Firefox), editores gráficos (VS Code e
 # Zed), escritório (OnlyOffice), arquivos compactados (Xarchiver), senhas
-# (rbw), música (spotify_player), torrents (qBittorrent) e os apps padrão
+# (rbw), música (spotify_player), torrents (qBittorrent), área de trabalho
+# remota (Remmina e FreeRDP) e os apps padrão
 {
   config,
   lib,
@@ -101,6 +102,10 @@ in
     rpiImagerRoot
     # Cliente de torrent (abre os .torrent e os links magnet, abaixo)
     qbittorrent
+    # Área de trabalho remota (RDP, no lugar da Conexão Remota do Windows):
+    # Remmina guarda as conexões; o FreeRDP (sdl-freerdp) abre direto do terminal
+    remmina
+    freerdp
   ];
 
   # O atalho do menu abre já com permissão de gravar (mesmo nome do .desktop do
