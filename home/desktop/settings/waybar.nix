@@ -147,7 +147,8 @@ colors: {
     format-connected = "<span alpha='55%'>bt</span> {device_alias}";
     format-connected-battery = "<span alpha='55%'>bt</span> {device_alias} {device_battery_percentage}%";
     on-click = "alacritty --class tui-float -e bluetui";
-    on-click-right = "bluetoothctl power toggle";
+    # Desbloqueia o rfkill antes (bloqueado, o bluetoothctl não consegue ligar)
+    on-click-right = "rfkill unblock bluetooth; bluetoothctl power toggle";
   };
   pulseaudio = {
     format = "<span alpha='55%'>vol</span> {icon} {volume}%{format_source} «";
